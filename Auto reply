@@ -1,0 +1,18 @@
+def auto_reply(email_subject):
+    responses = {
+        "order": "Thank you for contacting us. Your order is being processed.",
+        "refund": "We have received your refund request.",
+        "help": "Our support team will contact you shortly."
+    }
+
+    for keyword in responses:
+        if keyword in email_subject.lower():
+            return responses[keyword]
+
+    return "Thank you for your message. We will reply soon."
+
+subject = input("Enter email subject: ")
+reply = auto_reply(subject)
+
+print("Auto-reply:")
+print(reply)
